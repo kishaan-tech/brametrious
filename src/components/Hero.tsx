@@ -1,3 +1,34 @@
+import { useEffect } from 'react';
+
+const VIDALYTICS_EMBED_ID = 'vidalytics_embed_QjGUkiJ_8R38ZVRX';
+const VIDALYTICS_BASE = 'https://fast.vidalytics.com/embeds/eYve78jU/QjGUkiJ_8R38ZVRX/';
+
+function VidalyticsPlayer() {
+  useEffect(() => {
+    if (document.getElementById('vidalytics-loader')) return;
+    const s = document.createElement('script');
+    s.id = 'vidalytics-loader';
+    s.type = 'text/javascript';
+    s.text = `(function (v, i, d, a, l, y, t, c, s) {
+  y='_'+d.toLowerCase();c=d+'L';if(!v[d]){v[d]={};}if(!v[c]){v[c]={};}if(!v[y]){v[y]={};}var vl='Loader',vli=v[y][vl],vsl=v[c][vl + 'Script'],vlf=v[c][vl + 'Loaded'],ve='Embed';
+  if (!vsl){vsl=function(u,cb){
+    if(t){cb();return;}s=i.createElement("script");s.type="text/javascript";s.async=1;s.src=u;
+    if(s.readyState){s.onreadystatechange=function(){if(s.readyState==="loaded"||s.readyState=="complete"){s.onreadystatechange=null;vlf=1;cb();}};}else{s.onload=function(){vlf=1;cb();};}
+    i.getElementsByTagName("head")[0].appendChild(s);
+  };}
+  vsl(l+'loader.min.js',function(){if(!vli){var vlc=v[c][vl];vli=new vlc();}vli.loadScript(l+'player.min.js',function(){var vec=v[d][ve];t=new vec();t.run(a);});});
+})(window, document, 'Vidalytics', '${VIDALYTICS_EMBED_ID}', '${VIDALYTICS_BASE}');`;
+    document.body.appendChild(s);
+  }, []);
+
+  return (
+    <div
+      id={VIDALYTICS_EMBED_ID}
+      style={{ width: '100%', position: 'relative', paddingTop: '56.25%' }}
+    />
+  );
+}
+
 export default function Hero() {
   return (
     <section>
@@ -28,15 +59,7 @@ export default function Hero() {
       </p>
 
       <div className="main-vertical-video">
-        <div style={{ padding: '75% 0 0 0', position: 'relative' }}>
-          <iframe
-            src="https://player.vimeo.com/video/1193093689?badge=0&autopause=0&player_id=0&app_id=58479"
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-            title="Latest VSL"
-          />
-        </div>
+        <VidalyticsPlayer />
       </div>
     </section>
   );
