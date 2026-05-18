@@ -712,7 +712,6 @@ body {
   margin: 16px auto 8px;
   width: 100%;
   max-width: 900px;
-  aspect-ratio: 16 / 9;
   background: #000;
   border-radius: 12px;
   overflow: hidden;
