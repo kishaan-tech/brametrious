@@ -709,18 +709,16 @@ body {
    =========================================================== */
 .main-vertical-video {
   display: block;
-  margin: 16px auto 8px;
+  margin: 0 auto;
   width: 100%;
   max-width: 900px;
-  background: #000;
-  border-radius: 12px;
+  background: transparent;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 0 40px rgba(30, 64, 175, 0.25);
 }
 
 @media (max-width: 768px) {
-  .main-vertical-video { max-width: 100%; border-radius: 8px; }
+  .main-vertical-video { max-width: 100%; }
 }
 
 .main-vertical-video iframe,
