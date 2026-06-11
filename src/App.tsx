@@ -2,6 +2,7 @@ import Hero from './components/Hero';
 import StepHeader from './components/StepHeader';
 import ApplicationForm from './components/ApplicationForm';
 import CTAButton from './components/CTAButton';
+import VideoTestimonials from './components/VideoTestimonials';
 import ProofWall from './components/ProofWall';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
 
         <CTAButton />
 
+        <VideoTestimonials />
         <ProofWall />
         <CTAButton />
 
